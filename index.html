@@ -11,7 +11,7 @@
   <style>
     :root {
       --bg: #05070a;
-      --surface: rgba(14, 17, 22, 0.84);
+      --surface: rgba(14, 17, 22, 0.88);
       --ink: #fffaf2;
       --muted: #d9c8b4;
       --gold: #f5b95b;
@@ -31,7 +31,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Floating Golden Embers */
     .particles {
       position: fixed;
       inset: 0;
@@ -56,12 +55,11 @@
       100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
     }
 
-    /* Top Navigation Bar */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(12, 16, 21, 0.92);
+      background: rgba(12, 16, 21, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 0.95rem 1.75rem;
@@ -108,7 +106,6 @@
       box-shadow: 0 0 16px rgba(245, 185, 91, 0.28);
     }
 
-    /* Frameless 3-Column Hero Stage */
     .hero {
       position: relative;
       min-height: calc(100vh - 72px);
@@ -270,7 +267,6 @@
       background: rgba(245, 185, 91, 0.14);
     }
 
-    /* Sections */
     .section {
       max-width: 1200px;
       margin: 4.5rem auto;
@@ -350,12 +346,6 @@
     }
 
     .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
@@ -408,9 +398,9 @@
       <div class="side-art left">
         <img
           id="leftArt"
-          src="assets/ganesha.jpg"
+          src="ganesha.jpg"
           alt="ബാല ഗണപതി"
-          onerror="this.src='assets/ayyappan.jpg';"
+          onerror="this.onerror=null; this.src='assets/ganesha.jpg';"
         />
       </div>
 
@@ -427,9 +417,9 @@
       <div class="side-art right">
         <img
           id="rightArt"
-          src="assets/trinity.gif"
+          src="trinity.gif"
           alt="ശിവ കൃഷ്ണ ഹനുമാൻ"
-          onerror="this.onerror=null; this.src='assets/trinity.jpg';"
+          onerror="this.onerror=null; this.src='trinity.jpg';"
         />
       </div>
     </div>
@@ -529,20 +519,13 @@
     hero.addEventListener("mousemove", (e) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 18;
       const y = (e.clientY / window.innerHeight - 0.5) * 10;
-      leftArt.style.transform = translate3d(${x * -0.6}px, ${y * -0.4}px, 0);
-      rightArt.style.transform = translate3d(${x * 0.6}px, ${y * -0.4}px, 0);
+      leftArt.style.transform = `translate3d(${x * -0.6}px, ${y * -0.4}px, 0)`;
+      rightArt.style.transform = `translate3d(${x * 0.6}px, ${y * -0.4}px, 0)`;
     });
     hero.addEventListener("mouseleave", () => {
       leftArt.style.transform = "translate3d(0, 0, 0)";
       rightArt.style.transform = "translate3d(0, 0, 0)";
     });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
     const today = new Date();
     document.getElementById("p-date").textContent = today.toLocaleDateString("ml-IN", {
