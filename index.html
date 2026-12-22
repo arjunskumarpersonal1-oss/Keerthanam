@@ -10,12 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #030305;
-      --card-bg: rgba(18, 14, 11, 0.75);
-      --ink: #fffbf5;
-      --muted: #d6c3ae;
+      --bg: #05070a;
+      --surface: rgba(14, 17, 22, 0.84);
+      --ink: #fffaf2;
+      --muted: #d9c8b4;
       --gold: #f5b95b;
-      --gold-glow: rgba(245, 185, 91, 0.4);
+      --gold-glow: rgba(245, 185, 91, 0.42);
       --accent: #e06d1c;
       --border: rgba(245, 185, 91, 0.25);
     }
@@ -31,7 +31,7 @@
       scroll-behavior: smooth;
     }
 
-    /* 3D Embers / Floating Particles */
+    /* Floating Golden Embers */
     .particles {
       position: fixed;
       inset: 0;
@@ -44,354 +44,351 @@
       position: absolute;
       bottom: -30px;
       border-radius: 50%;
-      background: radial-gradient(circle, #fff7d1, #f5b95b 70%, transparent);
+      background: radial-gradient(circle, #fff7d1, #f5b95b 65%, transparent);
       opacity: 0;
       animation: floatUp linear infinite;
     }
 
     @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.85; }
-      90% { opacity: 0.4; }
-      100% { transform: translateY(-105vh) scale(1.3) rotate(360deg); opacity: 0; }
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.4; }
+      100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
     }
 
-    /* Navigation Bar */
+    /* Top Navigation Bar */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(4, 3, 2, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(12, 16, 21, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem;
+      padding: 0.95rem 1.75rem;
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .logo {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--gold);
       text-decoration: none;
-      text-shadow: 0 0 15px var(--gold-glow);
+      text-shadow: 0 0 18px var(--gold-glow);
     }
 
     .nav-links {
       display: flex;
-      gap: 1.25rem;
+      gap: 0.65rem;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
-      color: var(--muted);
+      color: #f3eadc;
       text-decoration: none;
-      font-weight: 500;
-      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.45rem 1rem;
       border-radius: 8px;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--gold);
-      background: rgba(245, 185, 91, 0.12);
-      box-shadow: 0 0 10px rgba(245, 185, 91, 0.15);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #0b0d10;
+      background: linear-gradient(135deg, #d89b3c, #f5c66e);
+      box-shadow: 0 0 16px rgba(245, 185, 91, 0.28);
     }
 
-    /* Cinematic Hero Section */
+    /* Frameless 3-Column Hero Stage */
     .hero {
       position: relative;
-      min-height: 90vh;
+      min-height: calc(100vh - 72px);
       display: flex;
       align-items: center;
-      padding: 4rem 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 185, 91, 0.09) 0%, #05070a 68%);
+      overflow: hidden;
       z-index: 2;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 3rem;
-      align-items: center;
+    .hero-stage {
+      position: relative;
       width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 680px;
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(340px, 1.15fr) minmax(240px, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem 1.5rem;
     }
 
-    .hero-text {
+    .side-art {
+      position: relative;
+      height: 100%;
+      min-height: 540px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      perspective: 1200px;
+    }
+
+    .side-art img {
+      width: 100%;
+      max-width: 440px;
+      height: 620px;
+      object-fit: cover;
+      object-position: center 18%;
+      transition: transform 0.25s ease-out;
+      filter: drop-shadow(0 0 36px rgba(0, 0, 0, 0.9));
+    }
+
+    .side-art.left img {
+      -webkit-mask-image:
+        linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
+        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
+        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
+      mask-composite: intersect;
+    }
+
+    .side-art.right img {
+      -webkit-mask-image:
+        linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
+        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
+        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
+      mask-composite: intersect;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.5rem 0.5rem;
       opacity: 0;
-      transform: translateY(30px);
-      animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translateY(28px);
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
     }
 
-    @keyframes fadeInUp {
+    @keyframes fadeUp {
       to { opacity: 1; transform: translateY(0); }
     }
 
     .hero-badge {
       display: inline-block;
-      padding: 0.35rem 1rem;
+      padding: 0.38rem 1.2rem;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(245, 185, 91, 0.12);
+      border: 1px solid rgba(245, 185, 91, 0.35);
+      background: rgba(14, 16, 20, 0.85);
       color: var(--gold);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      margin-bottom: 1.5rem;
-      text-shadow: 0 0 8px var(--gold-glow);
+      margin-bottom: 1.15rem;
+      box-shadow: 0 0 24px rgba(245, 185, 91, 0.14);
     }
 
-    .hero-text h1 {
-      font-size: clamp(2.8rem, 6vw, 4.2rem);
+    .hero-center h1 {
+      font-size: clamp(3.2rem, 6.2vw, 5.1rem);
       font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-      text-shadow: 0 0 35px rgba(245, 185, 91, 0.4);
+      line-height: 1.18;
+      margin-bottom: 1.1rem;
+      background: linear-gradient(120deg, #fff5dc 15%, #f5b95b 45%, #fff9e6 58%, #e07a1f 85%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 28px rgba(245, 185, 91, 0.42));
+      animation: shimmer 5s linear infinite;
     }
 
-    .hero-text p {
-      font-size: 1.15rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    .hero-center p {
       max-width: 520px;
+      color: #efe2d2;
+      font-size: 1.08rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
     }
 
     .hero-buttons {
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
+      justify-content: center;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #e06d1c, #f5b95b);
-      color: #030305;
+      background: linear-gradient(135deg, #e06d1c, #f5c366);
+      color: #090a0d;
       text-decoration: none;
       font-weight: 700;
-      padding: 0.85rem 1.8rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 10px;
-      box-shadow: 0 8px 25px rgba(224, 109, 28, 0.35);
-      transition: all 0.3s ease;
+      box-shadow: 0 10px 28px rgba(224, 109, 28, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .btn-gold:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(224, 109, 28, 0.5);
+      box-shadow: 0 14px 34px rgba(245, 185, 91, 0.45);
     }
 
     .btn-outline {
-      border: 1px solid var(--border);
-      background: transparent;
+      border: 1px solid rgba(245, 185, 91, 0.42);
+      background: rgba(10, 12, 16, 0.78);
       color: var(--gold);
       text-decoration: none;
       font-weight: 600;
-      padding: 0.85rem 1.8rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 10px;
-      transition: all 0.3s ease;
+      transition: transform 0.25s ease, background 0.25s ease;
     }
 
     .btn-outline:hover {
-      background: rgba(245, 185, 91, 0.1);
       transform: translateY(-3px);
+      background: rgba(245, 185, 91, 0.14);
     }
 
-    /* 3D Shrine / Ayyappan Art Image */
-    .hero-image-wrap {
-      perspective: 1200px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-shrine {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      aspect-ratio: 4 / 5;
-      border-radius: 28px;
-      padding: 12px;
-      background: linear-gradient(145deg, #f5b95b, #120e0b, #e06d1c);
-      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(245, 185, 91, 0.28);
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
-      animation: floatShrine 6s ease-in-out infinite;
-    }
-
-    @keyframes floatShrine {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    .hero-shrine img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 20px;
-      display: block;
-      transform: translateZ(30px);
-    }
-
-    /* Dashboard: Panchangam & Nakshathram */
-    .section-panchangam {
+    /* Sections */
+    .section {
       max-width: 1200px;
-      margin: 4rem auto;
+      margin: 4.5rem auto;
       padding: 0 1.5rem;
-      z-index: 2;
       position: relative;
+      z-index: 2;
     }
 
     .section-title {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .section-title h2 {
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       color: var(--gold);
       text-shadow: 0 0 20px var(--gold-glow);
     }
 
-    .panchangam-grid {
+    .grid-2, .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.5rem;
     }
 
-    .p-card {
-      background: var(--card-bg);
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); }
+
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 2rem;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-      transition: transform 0.3s ease;
+      padding: 1.75rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
-    .p-card:hover {
-      transform: translateY(-5px);
+    .card:hover {
+      transform: translateY(-6px);
       border-color: var(--gold);
     }
 
-    .p-card h3 {
-      font-size: 1.35rem;
+    .card h3 {
       color: var(--gold);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 1.25rem;
     }
 
     .panchang-item {
       display: flex;
       justify-content: space-between;
-      padding: 0.75rem 0;
+      padding: 0.7rem 0;
       border-bottom: 1px solid rgba(245, 185, 91, 0.12);
     }
 
     .panchang-item:last-child { border-bottom: none; }
 
-    /* Shop Section */
-    .section-shop {
-      max-width: 1200px;
-      margin: 5rem auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 2;
-    }
+    .shop-card { text-align: center; }
 
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .shop-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.5rem;
-      text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .shop-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--gold);
-      box-shadow: 0 20px 40px rgba(245, 185, 91, 0.15);
-    }
-
-    .shop-img-placeholder {
+    .shop-icon {
       width: 100%;
       aspect-ratio: 1;
-      background: #0d0a08;
       border-radius: 14px;
-      margin-bottom: 1rem;
+      background: radial-gradient(circle at center, #1d160e 0%, #090b0f 100%);
+      border: 1px solid rgba(245, 185, 91, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold);
       font-size: 3rem;
-      border: 1px solid rgba(245, 185, 91, 0.15);
+      margin-bottom: 1rem;
     }
 
-    .shop-card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem; }
-    .price { font-size: 1.2rem; color: var(--gold); font-weight: 700; margin-bottom: 1rem; }
-
-    /* Blog & Stories */
-    .section-stories {
-      max-width: 1200px;
-      margin: 5rem auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .stories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .story-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.75rem;
-      transition: all 0.3s ease;
-    }
-
-    .story-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .story-card span {
+    .price {
       color: var(--gold);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0.65rem 0 1.15rem;
     }
 
-    .story-card h3 { font-size: 1.25rem; margin: 0.5rem 0; color: #fff; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
 
-    /* Footer */
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     footer {
-      background: #020203;
-      border-top: 1px solid var(--border);
-      padding: 3rem 1.5rem;
-      text-align: center;
       position: relative;
       z-index: 2;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: #030406;
+      color: var(--muted);
     }
 
-    footer p { color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 980px) {
+      .hero-stage {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 1.25rem;
+      }
+
+      .side-art {
+        min-height: 240px;
+      }
+
+      .side-art img {
+        height: 280px;
+        max-width: 340px;
+      }
+    }
   </style>
 </head>
 <body>
-
   <div class="particles" id="particles" aria-hidden="true"></div>
 
   <nav>
@@ -406,9 +403,18 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="hero-grid">
-      <div class="hero-text">
+  <header class="hero" id="hero">
+    <div class="hero-stage">
+      <div class="side-art left">
+        <img
+          id="leftArt"
+          src="assets/ganesha.jpg"
+          alt="ബാല ഗണപതി"
+          onerror="this.src='assets/ayyappan.jpg';"
+        />
+      </div>
+
+      <div class="hero-center">
         <div class="hero-badge">സ്വാമിയേ ശരണം അയ്യപ്പാ • കീർത്തനം ഓംകാരം</div>
         <h1>കീർത്തനം</h1>
         <p>ഭക്തിഗാനങ്ങൾ, ദൈനംദിന നക്ഷത്രഫലം, ആത്മീയ പുസ്തകങ്ങൾ, പ്രിന്റ് ഓൺ ഡിമാൻഡ് ടീഷർട്ടുകൾ എന്നിവയടങ്ങിയ ആത്മീയ ഡിജിറ്റൽ വേദി.</p>
@@ -418,32 +424,30 @@
         </div>
       </div>
 
-      <div class="hero-image-wrap">
-        <div class="hero-shrine" id="heroShrine">
-          <img
-            src="assets/ayyappan.jpg"
-            alt="ശ്രീ അയ്യപ്പൻ"
-            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sabarimala_Ayyappan.jpg/640px-Sabarimala_Ayyappan.jpg';"
-          />
-        </div>
+      <div class="side-art right">
+        <img
+          id="rightArt"
+          src="assets/trinity.gif"
+          alt="ശിവ കൃഷ്ണ ഹനുമാൻ"
+          onerror="this.onerror=null; this.src='assets/trinity.jpg';"
+        />
       </div>
     </div>
   </header>
 
-  <section id="panchangam" class="section-panchangam">
+  <section id="panchangam" class="section reveal">
     <div class="section-title">
       <h2>ഇന്നത്തെ പഞ്ചാംഗവും നക്ഷത്രഫലവും</h2>
     </div>
-    <div class="panchangam-grid">
-      <div class="p-card">
+    <div class="grid-2">
+      <div class="card">
         <h3>🔔 ഇന്നത്തെ പഞ്ചാംഗം</h3>
         <div class="panchang-item"><span>തീയതി:</span> <strong id="p-date">ഡിസംബർ 22, 2026</strong></div>
         <div class="panchang-item"><span>മലയാള മാസം:</span> <strong>ധനു 7</strong></div>
         <div class="panchang-item"><span>ആഴ്ച:</span> <strong id="p-day">ചൊവ്വ</strong></div>
         <div class="panchang-item"><span>തിഥി:</span> <strong>തൃതീയ</strong></div>
       </div>
-
-      <div class="p-card">
+      <div class="card">
         <h3>⭐ നക്ഷത്രഫല സൂചനകൾ</h3>
         <div class="panchang-item"><span>ഇന്നത്തെ നക്ഷത്രം:</span> <strong>രോഹിണി / മകയിരം</strong></div>
         <div class="panchang-item"><span>രാശിഫലം:</span> <strong>ഇടവം - കർമ്മപുരോഗതി</strong></div>
@@ -453,27 +457,25 @@
     </div>
   </section>
 
-  <section id="shop" class="section-shop">
+  <section id="shop" class="section reveal">
     <div class="section-title">
       <h2>ആത്മീയ ഉൽപ്പന്നങ്ങൾ &amp; പുസ്തകങ്ങൾ</h2>
     </div>
-    <div class="shop-grid">
-      <div class="shop-card">
-        <div class="shop-img-placeholder">📖</div>
+    <div class="grid-3">
+      <div class="card shop-card">
+        <div class="shop-icon">📖</div>
         <h3>ആത്മീയ കീർത്തന സമാഹാരം (Digital Book)</h3>
         <div class="price">₹149</div>
         <a href="#" class="btn-gold">വാങ്ങുക</a>
       </div>
-
-      <div class="shop-card">
-        <div class="shop-img-placeholder">👕</div>
+      <div class="card shop-card">
+        <div class="shop-icon">👕</div>
         <h3>ശരണം അയ്യപ്പ ടീഷർട്ട് (Print on Demand)</h3>
         <div class="price">₹499</div>
         <a href="#" class="btn-gold">വാങ്ങുക</a>
       </div>
-
-      <div class="shop-card">
-        <div class="shop-img-placeholder">📚</div>
+      <div class="card shop-card">
+        <div class="shop-icon">📚</div>
         <h3>മണ്ഡലകാല വ്രതാനുഷ്ഠാനങ്ങൾ</h3>
         <div class="price">₹99</div>
         <a href="#" class="btn-gold">വാങ്ങുക</a>
@@ -481,70 +483,75 @@
     </div>
   </section>
 
-  <section id="stories" class="section-stories">
+  <section id="stories" class="section reveal">
     <div class="section-title">
       <h2>കഥകളും കീർത്തനങ്ങളും</h2>
     </div>
-    <div class="stories-grid">
-      <div class="story-card">
-        <span>അയ്യപ്പ ചരിതം • കഥകൾ</span>
-        <h3>ശ്രീ ധർമ്മശാസ്താവിന്റെ ഉത്ഭവവും പുലിപ്പാൽ കഥയും</h3>
-        <p>പന്തള രാജകുമാരനായി വളർന്ന മണികണ്ഠൻ കാട്ടിൽ നിന്ന് പുലിപ്പാലുമായി മടങ്ങിയെത്തിയ ചരിത്രം...</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>ശ്രീ ധർമ്മശാസ്താവിന്റെ ഉത്ഭവം</h3>
+        <p style="color: var(--muted);">പന്തള രാജകുമാരനായി വളർന്ന മണികണ്ഠന്റെ ചരിത്രവും പുലിപ്പാൽ കഥയും.</p>
       </div>
-
-      <div class="story-card">
-        <span>സ്തോത്രങ്ങൾ • കീർത്തനങ്ങൾ</span>
-        <h3>ഹരിവരാസനം വിശ്വമോഹനം — പൂർണ്ണരൂപം</h3>
-        <p>ശബരിമലയിൽ നടയടയ്ക്കുമ്പോൾ ആലപിക്കുന്ന വിശുദ്ധ കീർത്തനത്തിന്റെ വരികളും അർത്ഥവും...</p>
+      <div class="card">
+        <h3>ഹരിവരാസനം വിശ്വമോഹനം</h3>
+        <p style="color: var(--muted);">ശബരിമലയിൽ നടയടയ്ക്കുമ്പോൾ ആലപിക്കുന്ന വിശുദ്ധ കീർത്തനത്തിന്റെ വരികൾ.</p>
       </div>
-
-      <div class="story-card">
-        <span>ആത്മീയ ചിന്തകൾ • വ്രതം</span>
-        <h3>മണ്ഡലകാല വ്രതശുദ്ധി: പാലിക്കേണ്ട കാര്യങ്ങൾ</h3>
-        <p>41 ദിവസത്തെ കഠിന വ്രതാനുഷ്ഠാനങ്ങളുടെ ചിട്ടകളും പ്രാർത്ഥനാ രീതികളും...</p>
+      <div class="card">
+        <h3>മണ്ഡലകാല വ്രതശുദ്ധി</h3>
+        <p style="color: var(--muted);">41 ദിവസത്തെ വ്രതാനുഷ്ഠാനങ്ങളുടെ ചിട്ടകളും പ്രാർത്ഥനാ രീതികളും.</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>© <span id="year"></span> കീർത്തനം • ഓംകാരം • എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം</p>
+    © <span id="year"></span> കീർത്തനം • ഓംകാരം • എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Floating particles
     const pWrap = document.getElementById("particles");
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 32; i++) {
       const p = document.createElement("span");
       p.className = "particle";
       p.style.left = Math.random() * 100 + "%";
-      p.style.animationDuration = (7 + Math.random() * 9) + "s";
-      p.style.animationDelay = (Math.random() * 7) + "s";
-      const size = 3 + Math.random() * 6;
+      p.style.animationDuration = (6 + Math.random() * 8) + "s";
+      p.style.animationDelay = (Math.random() * 6) + "s";
+      const size = 3 + Math.random() * 5;
       p.style.width = size + "px";
       p.style.height = size + "px";
       pWrap.appendChild(p);
     }
 
-    // 3D Tilt Effect on Hero Shrine
-    const card = document.getElementById("heroShrine");
-    card.addEventListener("mousemove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = rotateY(${x * 20}deg) rotateX(${-y * 20}deg);
+    const hero = document.getElementById("hero");
+    const leftArt = document.getElementById("leftArt");
+    const rightArt = document.getElementById("rightArt");
+    hero.addEventListener("mousemove", (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 18;
+      const y = (e.clientY / window.innerHeight - 0.5) * 10;
+      leftArt.style.transform = translate3d(${x * -0.6}px, ${y * -0.4}px, 0);
+      rightArt.style.transform = translate3d(${x * 0.6}px, ${y * -0.4}px, 0);
     });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+    hero.addEventListener("mouseleave", () => {
+      leftArt.style.transform = "translate3d(0, 0, 0)";
+      rightArt.style.transform = "translate3d(0, 0, 0)";
     });
 
-    // Auto Date update
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
     const today = new Date();
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById("p-date").textContent = today.toLocaleDateString('ml-IN', options);
-    const weekday = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
-    document.getElementById("p-day").textContent = weekday[today.getDay()];
+    document.getElementById("p-date").textContent = today.toLocaleDateString("ml-IN", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+    const days = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
+    document.getElementById("p-day").textContent = days[today.getDay()];
   </script>
 </body>
 </html>
