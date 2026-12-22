@@ -1,1 +1,78 @@
-
+{
+  "products": [
+    {
+      "id": "keerthanam-book",
+      "type": "pod",
+      "topSelling": true,
+      "badge": "ടോപ്പ് സെല്ലിംഗ് • ഡിജിറ്റൽ ബുക്ക്",
+      "title": "ആത്മീയ കീർത്തന സമാഹാരം (Digital Book)",
+      "price": 149,
+      "shortDesc": "ഭക്തിഗാനങ്ങളും സ്തോത്രങ്ങളും അടങ്ങിയ PDF/E-Book പതിപ്പ്.",
+      "description": "ശബരിമല, ക്ഷേത്ര ആരാധന, ദൈനംദിന പ്രാർത്ഥനകൾ എന്നിവയ്ക്കായുള്ള തിരഞ്ഞെടുത്ത കീർത്തനങ്ങളുടെയും അർത്ഥങ്ങളുടെയും സമാഹാരം.",
+      "variants": ["PDF Edition", "Print-Ready Copy"],
+      "images": [
+        "ganesha.jpg",
+        "ayyappan.jpg"
+      ]
+    },
+    {
+      "id": "saranam-tshirt",
+      "type": "pod",
+      "topSelling": true,
+      "badge": "ടോപ്പ് സെല്ലിംഗ് • POD",
+      "title": "ശരണം അയ്യപ്പ ടീഷർട്ട് (Print on Demand)",
+      "price": 499,
+      "shortDesc": "പ്രീമിയം കോട്ടൺ ഭക്തി തീം ടീഷർട്ട്.",
+      "description": "മണ്ഡലകാല വ്രതാനുഷ്ഠാനങ്ങൾക്കും യാത്രകൾക്കും അനുയോജ്യമായ ഉയർന്ന നിലവാരമുള്ള കോട്ടൺ ടീഷർട്ട്. ആവശ്യാനുസരണം പ്രിന്റ് ചെയ്ത് അയക്കുന്നു.",
+      "variants": ["S", "M", "L", "XL", "XXL"],
+      "images": [
+        "ayyappan.jpg",
+        "ganesha.jpg"
+      ]
+    },
+    {
+      "id": "vratham-guide",
+      "type": "pod",
+      "topSelling": true,
+      "badge": "ടോപ്പ് സെല്ലിംഗ് • ഗൈഡ്",
+      "title": "മണ്ഡലകാല വ്രതാനുഷ്ഠാനങ്ങൾ",
+      "price": 99,
+      "shortDesc": "41 ദിവസത്തെ വ്രതചിട്ടകളും മാർഗ്ഗനിർദ്ദേശങ്ങളും.",
+      "description": "വ്രതം തുടങ്ങുന്നത് മുതൽ ഇരുമുടിക്കെട്ട് നിറയ്ക്കുന്നത് വരെയുള്ള ലളിതമായ മലയാളം വഴികാട്ടി.",
+      "variants": ["Digital Guide", "Pocket Booklet"],
+      "images": [
+        "ganesha.jpg"
+      ]
+    },
+    {
+      "id": "brass-vilakku-aff",
+      "type": "affiliate",
+      "topSelling": true,
+      "badge": "Amazon Affiliate",
+      "title": "പിച്ചള നിലവിളക്ക് (Traditional Brass Vilakku)",
+      "price": 899,
+      "partner": "Amazon",
+      "affiliateUrl": "https://www.amazon.in/?tag=YOUR_TAG_HERE",
+      "shortDesc": "പൂജാമുറിക്ക് അനുയോജ്യമായ പാരമ്പര്യ നിലവിളക്ക്.",
+      "description": "നിന്റെ Amazon Associate അഫിലിയേറ്റ് ലിങ്കിലേക്ക് നേരിട്ട് പോകുന്ന ഉൽപ്പന്നം.",
+      "images": [
+        "ganesha.jpg"
+      ]
+    },
+    {
+      "id": "pooja-kit-aff",
+      "type": "affiliate",
+      "topSelling": false,
+      "badge": "Flipkart Affiliate",
+      "title": "പൂജാ സാമഗ്രി കിറ്റ് (Chandanam, Kumkumam, Dhoopam)",
+      "price": 349,
+      "partner": "Flipkart",
+      "affiliateUrl": "https://www.flipkart.com/?affid=YOUR_ID_HERE",
+      "shortDesc": "ദൈനംദിന പൂജയ്ക്കുള്ള അവശ്യ വസ്തുക്കൾ.",
+      "description": "നിന്റെ Flipkart അഫിലിയേറ്റ് ലിങ്കിലേക്ക് നേരിട്ട് തുറക്കുന്ന ഉൽപ്പന്നം.",
+      "images": [
+        "ayyappan.jpg"
+      ]
+    }
+  ]
+}
