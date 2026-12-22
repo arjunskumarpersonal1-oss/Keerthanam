@@ -67,7 +67,7 @@
     }
 
     .nav-container {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -127,7 +127,7 @@
       min-height: calc(100vh - 76px);
       display: flex;
       align-items: center;
-      background: radial-gradient(circle at 50% 45%, rgba(245, 185, 91, 0.09) 0%, #05070a 68%);
+      background: radial-gradient(circle at 52% 45%, rgba(245, 185, 91, 0.09) 0%, #05070a 68%);
       overflow: hidden;
       z-index: 2;
     }
@@ -135,14 +135,14 @@
     .hero-stage {
       position: relative;
       width: 100%;
-      max-width: 1440px;
+      max-width: 1520px;
       margin: 0 auto;
       min-height: 660px;
       display: grid;
-      grid-template-columns: minmax(250px, 1fr) minmax(340px, 1.15fr) minmax(310px, 0.95fr);
+      grid-template-columns: minmax(260px, 1.05fr) minmax(360px, 1.32fr) minmax(300px, 0.86fr);
       align-items: center;
-      gap: 1.75rem;
-      padding: 2rem 1.5rem;
+      gap: 2rem;
+      padding: 2rem 1.75rem;
     }
 
     .side-art {
@@ -158,7 +158,7 @@
 
     .side-art img {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       height: 610px;
       object-fit: cover;
       object-position: center 18%;
@@ -181,7 +181,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 1.5rem 0.5rem;
+      padding: 1.5rem 1rem;
       opacity: 0;
       transform: translateY(28px);
       animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
@@ -273,6 +273,9 @@
     .hero-panchangam {
       position: relative;
       z-index: 3;
+      justify-self: end;
+      width: 100%;
+      max-width: 380px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -383,11 +386,13 @@
       font-size: 1.05rem;
     }
 
-    .grid-3 {
+    .grid-2, .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
       gap: 1.5rem;
     }
+
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); }
 
     .card {
       background: var(--surface);
@@ -431,21 +436,57 @@
       margin: 0.65rem 0 1.15rem;
     }
 
+    /* Channel Social Boxes above Footer */
+    .social-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(8, 10, 14, 0.85);
+      border: 1px solid rgba(245, 185, 91, 0.35);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(245, 185, 91, 0.14);
+      color: var(--gold);
+    }
+
     footer {
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 2.5rem 1.5rem;
+      padding: 2.25rem 1.5rem;
       border-top: 1px solid var(--border);
       background: #030406;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .hero-stage {
         grid-template-columns: 1fr;
         min-height: auto;
         gap: 1.5rem;
+      }
+
+      .hero-panchangam {
+        justify-self: center;
+        max-width: 520px;
       }
 
       .side-art {
@@ -529,7 +570,7 @@
 
   <section id="jyothisham" class="section">
     <div class="section-title">
-      <h2>ജ്യോതിഷം • നക്ഷത്രഫല സൂചനങ്ങൾ</h2>
+      <h2>ഇന്നത്തെ നക്ഷത്രഫലം</h2>
     </div>
     <div class="jyothisham-box">
       <div class="jyothisham-picker">
@@ -609,13 +650,35 @@
     </div>
   </section>
 
+  <section id="channels" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>കീർത്തനം (Keerthanam)</h3>
+        <p style="color: var(--muted);">കീർത്തനം ചാനലിന്റെ സോഷ്യൽ മീഡിയ പേജുകളും ലിങ്കുകളും.</p>
+        <div class="social-links-row">
+          <a class="social-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="social-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="social-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>ഓംകാരം (Omkaram)</h3>
+        <p style="color: var(--muted);">ഓംകാരം ചാനലിന്റെ സോഷ്യൽ മീഡിയ പേജുകളും ലിങ്കുകളും.</p>
+        <div class="social-links-row">
+          <a class="social-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="social-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="social-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    © <span id="year"></span> കീർത്തനം • ഓംകാരം • എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം
+    © 2026 കീർത്തനം
   </footer>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
     const pWrap = document.getElementById("particles");
     for (let i = 0; i < 32; i++) {
       const p = document.createElement("span");
