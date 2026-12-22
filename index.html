@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>കീർത്തനം | Keerthanam - സ്വാമിയേ ശരണം അയ്യപ്പാ</title>
-  <meta name="description" content="കീർത്തനം — ഭക്തിഗാനങ്ങൾ, ദൈനംദിന നക്ഷത്രഫലം, ആത്മീയ ചിന്തകൾ, ആത്മീയ പുസ്തകങ്ങൾ." />
+  <meta name="description" content="കീർത്തനം — ഭക്തിഗാനങ്ങൾ, ജ്യോതിഷം, നക്ഷത്രഫലം, പുരാണ കഥകൾ, ആത്മീയ പുസ്തകങ്ങൾ." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #05070a;
-      --surface: rgba(14, 17, 22, 0.88);
+      --surface: rgba(14, 17, 22, 0.9);
       --ink: #fffaf2;
       --muted: #d9c8b4;
       --gold: #f5b95b;
       --gold-glow: rgba(245, 185, 91, 0.42);
       --accent: #e06d1c;
-      --border: rgba(245, 185, 91, 0.25);
+      --border: rgba(245, 185, 91, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,6 +55,7 @@
       100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
     }
 
+    /* Top Navigation Bar */
     nav {
       position: sticky;
       top: 0;
@@ -62,7 +63,7 @@
       background: rgba(12, 16, 21, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 0.95rem 1.75rem;
+      padding: 0.85rem 1.75rem;
     }
 
     .nav-container {
@@ -75,17 +76,31 @@
       flex-wrap: wrap;
     }
 
+    .logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1.05;
+    }
+
     .logo {
       font-size: 1.65rem;
       font-weight: 800;
       color: var(--gold);
-      text-decoration: none;
       text-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .vel-underline {
+      width: 112px;
+      height: 14px;
+      margin-top: 2px;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(245, 185, 91, 0.45));
     }
 
     .nav-links {
       display: flex;
-      gap: 0.65rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
 
@@ -94,7 +109,7 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
-      padding: 0.45rem 1rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 8px;
       transition: all 0.25s ease;
     }
@@ -106,9 +121,10 @@
       box-shadow: 0 0 16px rgba(245, 185, 91, 0.28);
     }
 
+    /* Frameless 3-Column Hero Stage */
     .hero {
       position: relative;
-      min-height: calc(100vh - 72px);
+      min-height: calc(100vh - 76px);
       display: flex;
       align-items: center;
       background: radial-gradient(circle at 50% 45%, rgba(245, 185, 91, 0.09) 0%, #05070a 68%);
@@ -121,18 +137,18 @@
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      min-height: 680px;
+      min-height: 660px;
       display: grid;
-      grid-template-columns: minmax(240px, 1fr) minmax(340px, 1.15fr) minmax(240px, 1fr);
+      grid-template-columns: minmax(250px, 1fr) minmax(340px, 1.15fr) minmax(310px, 0.95fr);
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.75rem;
       padding: 2rem 1.5rem;
     }
 
     .side-art {
       position: relative;
       height: 100%;
-      min-height: 540px;
+      min-height: 520px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -143,31 +159,17 @@
     .side-art img {
       width: 100%;
       max-width: 440px;
-      height: 620px;
+      height: 610px;
       object-fit: cover;
       object-position: center 18%;
       transition: transform 0.25s ease-out;
       filter: drop-shadow(0 0 36px rgba(0, 0, 0, 0.9));
-    }
-
-    .side-art.left img {
       -webkit-mask-image:
         linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
         linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
       -webkit-mask-composite: source-in;
       mask-image:
         linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
-        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
-      mask-composite: intersect;
-    }
-
-    .side-art.right img {
-      -webkit-mask-image:
-        linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
-        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0) 100%),
         linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 14%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
       mask-composite: intersect;
     }
@@ -267,6 +269,42 @@
       background: rgba(245, 185, 91, 0.14);
     }
 
+    /* Hero Right Panchangam Box */
+    .hero-panchangam {
+      position: relative;
+      z-index: 3;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.85rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 32px rgba(245, 185, 91, 0.12);
+    }
+
+    .hero-panchangam h2 {
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panchang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.78rem 0;
+      border-bottom: 1px solid rgba(245, 185, 91, 0.14);
+      font-size: 1rem;
+    }
+
+    .panchang-item:last-child { border-bottom: none; }
+    .panchang-item span { color: var(--muted); }
+    .panchang-item strong { color: var(--ink); text-align: right; }
+
+    /* Sections */
     .section {
       max-width: 1200px;
       margin: 4.5rem auto;
@@ -286,13 +324,70 @@
       text-shadow: 0 0 20px var(--gold-glow);
     }
 
-    .grid-2, .grid-3 {
+    /* Jyothisham Big Interactive Box */
+    .jyothisham-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.25rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       display: grid;
-      gap: 1.5rem;
+      grid-template-columns: minmax(260px, 380px) 1fr;
+      gap: 2rem;
+      align-items: center;
     }
 
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); }
+    .jyothisham-picker label {
+      display: block;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .jyothisham-select {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 185, 91, 0.45);
+      background: #0a0d12;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .jyothisham-select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(245, 185, 91, 0.25);
+    }
+
+    .jyothisham-result {
+      background: rgba(8, 10, 14, 0.72);
+      border: 1px solid rgba(245, 185, 91, 0.2);
+      border-radius: 18px;
+      padding: 1.75rem;
+    }
+
+    .jyothisham-result h3 {
+      color: var(--gold);
+      font-size: 1.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .jyothisham-result p {
+      color: #f3e8d8;
+      font-size: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1.5rem;
+    }
 
     .card {
       background: var(--surface);
@@ -313,15 +408,6 @@
       margin-bottom: 0.85rem;
       font-size: 1.25rem;
     }
-
-    .panchang-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid rgba(245, 185, 91, 0.12);
-    }
-
-    .panchang-item:last-child { border-bottom: none; }
 
     .shop-card { text-align: center; }
 
@@ -345,11 +431,6 @@
       margin: 0.65rem 0 1.15rem;
     }
 
-    .reveal {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     footer {
       position: relative;
       z-index: 2;
@@ -360,20 +441,24 @@
       color: var(--muted);
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1080px) {
       .hero-stage {
         grid-template-columns: 1fr;
         min-height: auto;
-        gap: 1.25rem;
+        gap: 1.5rem;
       }
 
       .side-art {
-        min-height: 240px;
+        min-height: 260px;
       }
 
       .side-art img {
-        height: 280px;
-        max-width: 340px;
+        height: 300px;
+        max-width: 360px;
+      }
+
+      .jyothisham-box {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -383,12 +468,29 @@
 
   <nav>
     <div class="nav-container">
-      <a href="#" class="logo">കീർത്തനം</a>
+      <a href="#hero" class="logo-wrap" aria-label="കീർത്തനം ഹോം">
+        <span class="logo">കീർത്തനം</span>
+        <svg class="vel-underline" viewBox="0 0 180 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="velGold" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e06d1c" stop-opacity="0.2" />
+              <stop offset="35%" stop-color="#f5b95b" />
+              <stop offset="78%" stop-color="#ffe7ad" />
+              <stop offset="100%" stop-color="#f5b95b" />
+            </linearGradient>
+          </defs>
+          <path d="M4 12 L134 12" stroke="url(#velGold)" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M132 12 C142 5, 155 5, 176 12 C155 19, 142 19, 132 12 Z" fill="url(#velGold)" />
+          <circle cx="132" cy="12" r="3" fill="#fff5d6" />
+        </svg>
+      </a>
+
       <div class="nav-links">
-        <a href="#" class="active">ഹോം</a>
-        <a href="#panchangam">പഞ്ചാംഗം</a>
+        <a href="#hero" class="active">ഹോം</a>
+        <a href="#jyothisham">ജ്യോതിഷം</a>
         <a href="#shop">ഷോപ്പ്</a>
-        <a href="#stories">കഥകൾ &amp; കീർത്തനങ്ങൾ</a>
+        <a href="#stories">പുരാണ കഥകൾ</a>
+        <a href="#keerthanangal">കീർത്തനങ്ങൾ</a>
       </div>
     </div>
   </nav>
@@ -407,49 +509,43 @@
       <div class="hero-center">
         <div class="hero-badge">സ്വാമിയേ ശരണം അയ്യപ്പാ • കീർത്തനം ഓംകാരം</div>
         <h1>കീർത്തനം</h1>
-        <p>ഭക്തിഗാനങ്ങൾ, ദൈനംദിന നക്ഷത്രഫലം, ആത്മീയ പുസ്തകങ്ങൾ, പ്രിന്റ് ഓൺ ഡിമാൻഡ് ടീഷർട്ടുകൾ എന്നിവയടങ്ങിയ ആത്മീയ ഡിജിറ്റൽ വേദി.</p>
+        <p>ഭക്തിഗാനങ്ങൾ, ജ്യോതിഷം, നക്ഷത്രഫലം, പുരാണ കഥകൾ, പ്രിന്റ് ഓൺ ഡിമാൻഡ് ടീഷർട്ടുകൾ എന്നിവയടങ്ങിയ ആത്മീയ ഡിജിറ്റൽ വേദി.</p>
         <div class="hero-buttons">
           <a href="#shop" class="btn-gold">ഷോപ്പ് സന്ദർശിക്കുക</a>
-          <a href="#panchangam" class="btn-outline">ഇന്നത്തെ പഞ്ചാംഗം</a>
+          <a href="#jyothisham" class="btn-outline">ഇന്നത്തെ നക്ഷത്രഫലം</a>
         </div>
       </div>
 
-      <div class="side-art right">
-        <img
-          id="rightArt"
-          src="trinity.gif"
-          alt="ശിവ കൃഷ്ണ ഹനുമാൻ"
-          onerror="this.onerror=null; this.src='trinity.jpg';"
-        />
-      </div>
+      <aside class="hero-panchangam" aria-label="ഇന്നത്തെ പഞ്ചാംഗം">
+        <h2>🔔 ഇന്നത്തെ പഞ്ചാംഗം</h2>
+        <div class="panchang-item"><span>തീയതി</span> <strong id="p-date">2026 ഡിസംബർ 22</strong></div>
+        <div class="panchang-item"><span>മലയാള മാസം</span> <strong>ധനു 7</strong></div>
+        <div class="panchang-item"><span>ആഴ്ച</span> <strong id="p-day">ചൊവ്വ</strong></div>
+        <div class="panchang-item"><span>തിഥി</span> <strong>തൃതീയ</strong></div>
+        <div class="panchang-item"><span>രാഹുകാലം</span> <strong>03:00 PM - 04:30 PM</strong></div>
+      </aside>
     </div>
   </header>
 
-  <section id="panchangam" class="section reveal">
+  <section id="jyothisham" class="section">
     <div class="section-title">
-      <h2>ഇന്നത്തെ പഞ്ചാംഗവും നക്ഷത്രഫലവും</h2>
+      <h2>ജ്യോതിഷം • നക്ഷത്രഫല സൂചനങ്ങൾ</h2>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>🔔 ഇന്നത്തെ പഞ്ചാംഗം</h3>
-        <div class="panchang-item"><span>തീയതി:</span> <strong id="p-date">ഡിസംബർ 22, 2026</strong></div>
-        <div class="panchang-item"><span>മലയാള മാസം:</span> <strong>ധനു 7</strong></div>
-        <div class="panchang-item"><span>ആഴ്ച:</span> <strong id="p-day">ചൊവ്വ</strong></div>
-        <div class="panchang-item"><span>തിഥി:</span> <strong>തൃതീയ</strong></div>
+    <div class="jyothisham-box">
+      <div class="jyothisham-picker">
+        <label for="nakshatraSelect">നിങ്ങളുടെ നാള് തിരഞ്ഞെടുക്കുക</label>
+        <select id="nakshatraSelect" class="jyothisham-select"></select>
       </div>
-      <div class="card">
-        <h3>⭐ നക്ഷത്രഫല സൂചനകൾ</h3>
-        <div class="panchang-item"><span>ഇന്നത്തെ നക്ഷത്രം:</span> <strong>രോഹിണി / മകയിരം</strong></div>
-        <div class="panchang-item"><span>രാശിഫലം:</span> <strong>ഇടവം - കർമ്മപുരോഗതി</strong></div>
-        <div class="panchang-item"><span>അനുകൂല സമയം:</span> <strong>രാവിലെ 09:15 - 10:45</strong></div>
-        <div class="panchang-item"><span>ശുഭ വർണ്ണം:</span> <strong>മഞ്ഞ, കുങ്കുമം</strong></div>
+      <div class="jyothisham-result" id="nakshatraResult">
+        <h3 id="resultTitle">പൂരം — ഇന്നത്തെ ഫലം</h3>
+        <p id="resultText">കലാകായിക രംഗത്തും പൊതുപ്രവർത്തനങ്ങളിലും അംഗീകാരം ലഭിക്കും. കുടുംബത്തിൽ സന്തോഷവും പുതിയ ആശയങ്ങളിൽ മുന്നേറ്റവും പ്രതീക്ഷിക്കാം.</p>
       </div>
     </div>
   </section>
 
-  <section id="shop" class="section reveal">
+  <section id="shop" class="section">
     <div class="section-title">
-      <h2>ആത്മീയ ഉൽപ്പന്നങ്ങൾ &amp; പുസ്തകങ്ങൾ</h2>
+      <h2>ഷോപ്പ് • ആത്മീയ ഉൽപ്പന്നങ്ങൾ</h2>
     </div>
     <div class="grid-3">
       <div class="card shop-card">
@@ -473,9 +569,9 @@
     </div>
   </section>
 
-  <section id="stories" class="section reveal">
+  <section id="stories" class="section">
     <div class="section-title">
-      <h2>കഥകളും കീർത്തനങ്ങളും</h2>
+      <h2>പുരാണ കഥകൾ</h2>
     </div>
     <div class="grid-3">
       <div class="card">
@@ -483,12 +579,32 @@
         <p style="color: var(--muted);">പന്തള രാജകുമാരനായി വളർന്ന മണികണ്ഠന്റെ ചരിത്രവും പുലിപ്പാൽ കഥയും.</p>
       </div>
       <div class="card">
-        <h3>ഹരിവരാസനം വിശ്വമോഹനം</h3>
-        <p style="color: var(--muted);">ശബരിമലയിൽ നടയടയ്ക്കുമ്പോൾ ആലപിക്കുന്ന വിശുദ്ധ കീർത്തനത്തിന്റെ വരികൾ.</p>
+        <h3>ക്ഷീരസാഗര മഥനവും അമൃതവും</h3>
+        <p style="color: var(--muted);">ദേവന്മാരും അസുരന്മാരും ചേർന്ന് നടത്തിയ മഥനത്തിന്റെ ആത്മീയ അർത്ഥം.</p>
       </div>
       <div class="card">
         <h3>മണ്ഡലകാല വ്രതശുദ്ധി</h3>
         <p style="color: var(--muted);">41 ദിവസത്തെ വ്രതാനുഷ്ഠാനങ്ങളുടെ ചിട്ടകളും പ്രാർത്ഥനാ രീതികളും.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="keerthanangal" class="section">
+    <div class="section-title">
+      <h2>കീർത്തനങ്ങൾ</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>ഹരിവരാസനം വിശ്വമോഹനം</h3>
+        <p style="color: var(--muted);">ശബരിമലയിൽ നടയടയ്ക്കുമ്പോൾ ആലപിക്കുന്ന വിശുദ്ധ കീർത്തനത്തിന്റെ വരികൾ.</p>
+      </div>
+      <div class="card">
+        <h3>ഹരിനാമകീർത്തനം</h3>
+        <p style="color: var(--muted);">പ്രഭാത പ്രാർത്ഥനയ്ക്കായി ഉപയോഗിക്കാവുന്ന ഭക്തിസാന്ദ്രമായ ശ്ലോകങ്ങൾ.</p>
+      </div>
+      <div class="card">
+        <h3>ശരണമന്ത്ര സമാഹാരം</h3>
+        <p style="color: var(--muted);">പതിനെട്ടാം പടി ചവിട്ടുമ്പോഴും ഭജന വേളകളിലും ചൊല്ലാവുന്ന ശരണം വിളികൾ.</p>
       </div>
     </div>
   </section>
@@ -515,24 +631,67 @@
 
     const hero = document.getElementById("hero");
     const leftArt = document.getElementById("leftArt");
-    const rightArt = document.getElementById("rightArt");
     hero.addEventListener("mousemove", (e) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 18;
-      const y = (e.clientY / window.innerHeight - 0.5) * 10;
-      leftArt.style.transform = `translate3d(${x * -0.6}px, ${y * -0.4}px, 0)`;
-      rightArt.style.transform = `translate3d(${x * 0.6}px, ${y * -0.4}px, 0)`;
+      const x = (e.clientX / window.innerWidth - 0.5) * 14;
+      const y = (e.clientY / window.innerHeight - 0.5) * 8;
+      leftArt.style.transform = `translate3d(${x * -0.5}px, ${y * -0.4}px, 0)`;
     });
     hero.addEventListener("mouseleave", () => {
       leftArt.style.transform = "translate3d(0, 0, 0)";
-      rightArt.style.transform = "translate3d(0, 0, 0)";
     });
 
-    const today = new Date();
-    document.getElementById("p-date").textContent = today.toLocaleDateString("ml-IN", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
+    const nakshatraPhalam = {
+      "അശ്വതി": "പുതിയ തുടക്കങ്ങൾക്ക് അനുകൂല ദിവസം. യാത്രകളിൽ ശ്രദ്ധയും ആത്മവിശ്വാസവും ഉണ്ടാകും.",
+      "ഭരണി": "ഉത്തരവാദിത്തങ്ങൾ കൃത്യമായി പൂർത്തിയാക്കും. സാമ്പത്തിക കാര്യങ്ങളിൽ സമചിത്തത പാലിക്കുക.",
+      "കാർത്തിക": "ജോലിസ്ഥലത്ത് പ്രശംസ ലഭിക്കും. കുടുംബാംഗങ്ങളുമായി സന്തോഷകരമായ സംഭാഷണം.",
+      "രോഹിണി": "വരുമാന മാർഗ്ഗങ്ങളിൽ പുരോഗതി. കലാപരമായ കാര്യങ്ങളിൽ താല്പര്യം വർദ്ധിക്കും.",
+      "മകയിരം": "തീരുമാനങ്ങൾ വേഗത്തിലാകും. സുഹൃത്തുക്കളിൽ നിന്ന് സഹായം പ്രതീക്ഷിക്കാം.",
+      "തിരുവാതിര": "ചിന്തകളിൽ വ്യക്തത വരും. സംസാരത്തിൽ മിതത്വം പാലിക്കുന്നത് ഗുണം ചെയ്യും.",
+      "പുണർതം": "ആത്മീയ കാര്യങ്ങളിൽ മനസ്സ് ശാന്തമാകും. മുടങ്ങിക്കിടന്ന ജോലികൾ നീങ്ങും.",
+      "പൂയം": "ഭാഗ്യാനുകൂല്യമുള്ള ദിവസം. പുതിയ പദ്ധതികൾക്ക് നല്ല തുടക്കം കുറിക്കാം.",
+      "ആയില്യം": "രഹസ്യ നീക്കങ്ങൾ സൂക്ഷിക്കുക. ആരോഗ്യ കാര്യങ്ങളിൽ ചെറിയ കരുതൽ വേണം.",
+      "മകം": "നേതൃപാടവം പ്രകടിപ്പിക്കാൻ അവസരം. പൂർവ്വിക സ്വത്ത്/കുടുംബ കാര്യങ്ങളിൽ തീരുമാനങ്ങൾ.",
+      "പൂരം": "കലാകായിക രംഗത്തും പൊതുപ്രവർത്തനങ്ങളിലും അംഗീകാരം ലഭിക്കും. കുടുംബത്തിൽ സന്തോഷവും പുതിയ ആശയങ്ങളിൽ മുന്നേറ്റവും പ്രതീക്ഷിക്കാം.",
+      "ഉത്രം": "തൊഴിൽപരമായ ഉയർച്ചയ്ക്ക് സാധ്യത. വിശ്വസ്തരിൽ നിന്ന് നല്ല നിർദ്ദേശങ്ങൾ.",
+      "അത്തം": "കൈകാര്യം ചെയ്യുന്ന കാര്യങ്ങളിൽ കൃത്യത വരും. ചെറിയ നേട്ടങ്ങൾ സന്തോഷം നൽകും.",
+      "ചിത്തിര": "പുതിയ സൗഹൃദങ്ങളും അവസരങ്ങളും വന്നുചേരും. ചെലവുകൾ നിയന്ത്രിക്കുക.",
+      "ചോതി": "വ്യാപാര രംഗത്ത് നേട്ടം. യാത്രകൾ ഗുണകരമാകും.",
+      "വിശാഖം": "ലക്ഷ്യബോധത്തോടെ പ്രവർത്തിക്കും. പ്രധാന രേഖകൾ ശ്രദ്ധിച്ച് പരിശോധിക്കുക.",
+      "അനിഴം": "സഹപ്രവർത്തകരുടെ പിന്തുണ ലഭിക്കും. മനസ്സിന് സമാധാനം.",
+      "തൃക്കേട്ട": "ധൈര്യത്തോടെ വെല്ലുവിളികൾ നേരിടും. സാമ്പത്തിക അച്ചടക്കം പാലിക്കുക.",
+      "മൂലം": "പഠന-ഗവേഷണ രംഗങ്ങളിൽ മുന്നേറ്റം. പ്രാർത്ഥനകൾക്ക് പ്രത്യേക ശക്തി.",
+      "പൂരാടം": "സാമൂഹിക അംഗീകാരം ലഭിക്കും. ബന്ധുക്കളുമായി കൂടിക്കാഴ്ചയ്ക്ക് സാധ്യത.",
+      "ഉത്രാടം": "കഠിനാധ്വാനത്തിന് തക്ക ഫലം. പുതിയ ഉത്തരവാദിത്തങ്ങൾ ഏൽക്കും.",
+      "തിരുവോണം": "വിദ്യാഭ്യാസ-ഉദ്യോഗ രംഗങ്ങളിൽ അനുകൂല വാർത്തകൾ. മനസ്സന്തോഷം.",
+      "അവിട്ടം": "സാങ്കേതിക/പ്രൊഫഷണൽ ജോലികളിൽ നേട്ടം. യാത്രാ ചെലവുകൾ ശ്രദ്ധിക്കുക.",
+      "ചതയം": "സ്വതന്ത്രമായ തീരുമാനങ്ങൾ ഗുണം ചെയ്യും. ആരോഗ്യത്തിൽ ശ്രദ്ധ.",
+      "പൂരുരുട്ടാതി": "ആത്മീയ ചിന്തകളും ദാനകർമ്മങ്ങളും വർദ്ധിക്കും. ദീർഘകാല പദ്ധതികൾക്ക് തുടക്കം.",
+      "ഉത്രട്ടാതി": "കുടുംബത്തിൽ ഐശ്വര്യം. സമാധാനപരമായ അന്തരീക്ഷം.",
+      "രേവതി": "കലാസാഹിത്യ രംഗങ്ങളിൽ തിളങ്ങും. ദിവസാവസാനം ശുഭവാർത്ത പ്രതീക്ഷിക്കാം."
+    };
+
+    const selectEl = document.getElementById("nakshatraSelect");
+    const titleEl = document.getElementById("resultTitle");
+    const textEl = document.getElementById("resultText");
+
+    Object.keys(nakshatraPhalam).forEach((name) => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      if (name === "പൂരം") opt.selected = true;
+      selectEl.appendChild(opt);
     });
+
+    function updateNakshatra() {
+      const chosen = selectEl.value;
+      titleEl.textContent = `${chosen} — ഇന്നത്തെ ഫലം`;
+      textEl.textContent = nakshatraPhalam[chosen];
+    }
+
+    selectEl.addEventListener("change", updateNakshatra);
+    updateNakshatra();
+
+    const today = new Date();
     const days = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
     document.getElementById("p-day").textContent = days[today.getDay()];
   </script>
