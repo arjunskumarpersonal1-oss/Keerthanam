@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ഉൽപ്പന്ന വിശദാംശങ്ങൾ | കീർത്തനം</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070a; --surface: rgba(14, 17, 22, 0.92); --ink: #fffaf2;
+      --muted: #d9c8b4; --gold: #f5b95b; --border: rgba(245, 185, 91, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Sans Malayalam", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    nav { background: rgba(12, 16, 21, 0.95); border-bottom: 1px solid var(--border); padding: 0.9rem 1.5rem; }
+    .nav-wrap { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { color: var(--gold); text-decoration: none; font-size: 1.5rem; font-weight: 800; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 2.25rem 1.5rem; }
+    .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 2rem; }
+    .main-img { width: 100%; height: 390px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); }
+    .thumbs { display: flex; gap: 0.75rem; margin-top: 0.85rem; flex-wrap: wrap; }
+    .thumbs img { width: 76px; height: 76px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
+    .thumbs img.active { border-color: var(--gold); }
+    h1 { color: var(--gold); font-size: 1.9rem; margin-bottom: 0.7rem; }
+    .price { color: var(--gold); font-size: 1.6rem; font-weight: 800; margin: 1rem 0; }
+    select { width: 100%; max-width: 320px; padding: 0.75rem; border-radius: 10px; background: #0a0d12; color: var(--ink); border: 1px solid var(--border); font-family: inherit; margin-bottom: 1.25rem; }
+    .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 0.85rem 1.75rem; border-radius: 10px; background: linear-gradient(135deg, #e06d1c, #f5c366); color: #090a0d; }
+    @media (max-width: 860px) { .detail { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-wrap">
+      <a class="logo" href="index.html">കീർത്തനം</a>
+      <a href="shop.html" style="color: var(--gold); text-decoration: none; font-weight: 700;">← ഷോപ്പിലേക്ക്</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="detail" id="detail">ലോഡ് ചെയ്യുന്നു...</div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id");
+    const fallbackImg = "ganesha.jpg";
+
+    fetch("data/products.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const list = data.products || [];
+        const p = list.find((item) => item.id === id) || list[0];
+        if (!p) return;
+        const imgs = (p.images && p.images.length) ? p.images : [fallbackImg];
+        const variants = (p.variants && p.variants.length) ? p.variants : ["Standard"];
+
+        document.getElementById("detail").innerHTML = `
+          <div>
+            <img id="mainImg" class="main-img" src="${imgs[0]}" alt="${p.title}" onerror="this.src='${fallbackImg}'" />
+            <div class="thumbs">
+              ${imgs.map((src, idx) => `<img src="${src}" class="${idx === 0 ? "active" : ""}" data-src="${src}" onerror="this.src='${fallbackImg}'" />`).join("")}
+            </div>
+          </div>
+          <div>
+            <h1>${p.title}</h1>
+            <p style="color: var(--muted);">${p.description || p.shortDesc || ""}</p>
+            <div class="price">₹${p.price}</div>
+            <label for="variantSelect" style="display:block; color: var(--gold); font-weight:700; margin-bottom:0.4rem;">വേരിയന്റ് / സൈസ്</label>
+            <select id="variantSelect">
+              ${variants.map((v) => `<option value="${v}">${v}</option>`).join("")}
+            </select>
+            <div>
+              <a id="buyNowLink" class="btn" href="checkout.html?id=${encodeURIComponent(p.id)}&variant=${encodeURIComponent(variants[0])}">വാങ്ങുക (Checkout)</a>
+            </div>
+          </div>
+        `;
+
+        const mainImg = document.getElementById("mainImg");
+        document.querySelectorAll(".thumbs img").forEach((t) => {
+          t.addEventListener("click", () => {
+            mainImg.src = t.dataset.src;
+            document.querySelectorAll(".thumbs img").forEach((x) => x.classList.remove("active"));
+            t.classList.add("active");
+          });
+        });
+
+        const sel = document.getElementById("variantSelect");
+        const buyLink = document.getElementById("buyNowLink");
+        sel.addEventListener("change", () => {
+          buyLink.href = `checkout.html?id=${encodeURIComponent(p.id)}&variant=${encodeURIComponent(sel.value)}`;
+        });
+      });
+  </script>
+</body>
+</html>
