@@ -3,381 +3,548 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>കീർത്തനം | Keerthanam</title>
-  <meta name="description" content="കീർത്തനം — ഭക്തിഗാനങ്ങൾ, ദൈനംദിന നക്ഷത്രഫലം, ആത്മീയ ചിന്തകൾ." />
+  <title>കീർത്തനം | Keerthanam - സ്വാമിയേ ശരണം അയ്യപ്പാ</title>
+  <meta name="description" content="കീർത്തനം — ഭക്തിഗാനങ്ങൾ, ദൈനംദിന നക്ഷത്രഫലം, ആത്മീയ ചിന്തകൾ, ആത്മീയ പുസ്തകങ്ങൾ." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #140b06;
-      --surface: rgba(38, 20, 10, 0.78);
-      --ink: #fff5e8;
-      --muted: #e2c7a8;
+      --bg: #030305;
+      --card-bg: rgba(18, 14, 11, 0.75);
+      --ink: #fffbf5;
+      --muted: #d6c3ae;
       --gold: #f5b95b;
-      --accent: #d86a1f;
-      --border: rgba(245, 185, 91, 0.28);
+      --gold-glow: rgba(245, 185, 91, 0.4);
+      --accent: #e06d1c;
+      --border: rgba(245, 185, 91, 0.25);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Noto Sans Malayalam", system-ui, sans-serif;
-      background: radial-gradient(circle at top, #3b1807 0%, #140b06 65%, #090402 100%);
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.75;
+      line-height: 1.8;
       overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
-    /* Floating diya particles */
+    /* 3D Embers / Floating Particles */
     .particles {
       position: fixed;
       inset: 0;
       pointer-events: none;
+      z-index: 1;
       overflow: hidden;
-      z-index: 0;
     }
 
     .particle {
       position: absolute;
-      bottom: -20px;
-      width: 6px;
-      height: 6px;
+      bottom: -30px;
       border-radius: 50%;
-      background: radial-gradient(circle, #fff3c4, #f59e0b 65%, transparent);
+      background: radial-gradient(circle, #fff7d1, #f5b95b 70%, transparent);
       opacity: 0;
-      animation: rise linear infinite;
+      animation: floatUp linear infinite;
     }
 
-    @keyframes rise {
-      0% { transform: translateY(0) scale(0.6); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.5; }
-      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-105vh) scale(1.3) rotate(360deg); opacity: 0; }
     }
 
-    header {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
+    /* Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 3, 2, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 3.5rem 1.25rem 2.5rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2.25rem;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 0.3rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(245, 185, 91, 0.12);
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
       color: var(--gold);
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(2.3rem, 5vw, 3.4rem);
-      line-height: 1.2;
-      color: #fff8ee;
-      text-shadow: 0 0 28px rgba(245, 185, 91, 0.25);
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-copy p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 1.5rem;
+      text-decoration: none;
+      text-shadow: 0 0 15px var(--gold-glow);
     }
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--ink);
-      padding: 0.65rem 1.2rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .nav-links a.primary {
-      background: linear-gradient(135deg, #d86a1f, #f5b95b);
-      color: #1c0d04;
-      font-weight: 700;
-      border: none;
-    }
-
-    .nav-links a:hover { transform: translateY(-2px); }
-
-    /* 3D Shrine Frame */
-    .shrine-wrap {
-      perspective: 1100px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .shrine-frame {
-      position: relative;
-      width: 100%;
-      max-width: 400px;
-      aspect-ratio: 4 / 5;
-      border-radius: 24px;
-      padding: 10px;
-      background: linear-gradient(145deg, rgba(245, 185, 91, 0.75), rgba(216, 106, 31, 0.25), rgba(245, 185, 91, 0.55));
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 45px rgba(245, 185, 91, 0.22);
-      transform-style: preserve-3d;
-      transition: transform 0.2s ease-out;
-      animation: floatAura 5s ease-in-out infinite;
-    }
-
-    @keyframes floatAura {
-      0%, 100% { box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(245, 185, 91, 0.2); }
-      50% { box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 65px rgba(245, 185, 91, 0.42); }
-    }
-
-    .shrine-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 18px;
-      display: block;
-      transform: translateZ(24px);
-    }
-
-    .shrine-caption {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 18px;
-      padding: 0.65rem 0.9rem;
-      border-radius: 12px;
-      background: rgba(16, 8, 4, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      text-align: center;
-      color: var(--gold);
-      font-weight: 600;
-      transform: translateZ(38px);
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
-      margin: 0 auto 3.5rem;
-      padding: 0 1.25rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1.25rem;
     }
 
-    .card-3d {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.5rem;
-      backdrop-filter: blur(10px);
-      transform-style: preserve-3d;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
     }
 
-    .card-3d:hover {
-      border-color: var(--gold);
-      transform: translateY(-6px);
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+      background: rgba(245, 185, 91, 0.12);
+      box-shadow: 0 0 10px rgba(245, 185, 91, 0.15);
     }
 
-    .card-3d h2 { color: var(--gold); font-size: 1.25rem; margin-bottom: 0.45rem; }
-    .card-3d p { color: var(--muted); font-size: 0.96rem; }
-
-    .section {
-      margin-top: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.75rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .section h2 { color: var(--gold); margin-bottom: 0.9rem; }
-
-    .search-bar {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(15, 7, 3, 0.7);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .list-item {
-      padding: 0.95rem 0;
-      border-bottom: 1px solid rgba(245, 185, 91, 0.14);
+    /* Cinematic Hero Section */
+    .hero {
+      position: relative;
+      min-height: 90vh;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      padding: 4rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      z-index: 2;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 3rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-text {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(245, 185, 91, 0.12);
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 8px var(--gold-glow);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 35px rgba(245, 185, 91, 0.4);
+    }
+
+    .hero-text p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .hero-buttons {
+      display: flex;
       gap: 1rem;
       flex-wrap: wrap;
     }
 
-    .list-item:last-child { border-bottom: none; }
+    .btn-gold {
+      background: linear-gradient(135deg, #e06d1c, #f5b95b);
+      color: #030305;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.85rem 1.8rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(224, 109, 28, 0.35);
+      transition: all 0.3s ease;
+    }
 
-    .tag {
-      background: rgba(245, 185, 91, 0.16);
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(224, 109, 28, 0.5);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: transparent;
       color: var(--gold);
-      padding: 0.2rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.8rem;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 185, 91, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* 3D Shrine / Ayyappan Art Image */
+    .hero-image-wrap {
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-shrine {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      padding: 12px;
+      background: linear-gradient(145deg, #f5b95b, #120e0b, #e06d1c);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(245, 185, 91, 0.28);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+      animation: floatShrine 6s ease-in-out infinite;
+    }
+
+    @keyframes floatShrine {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero-shrine img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      transform: translateZ(30px);
+    }
+
+    /* Dashboard: Panchangam & Nakshathram */
+    .section-panchangam {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--gold);
+      text-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .panchangam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .p-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+
+    .p-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .p-card h3 {
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panchang-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(245, 185, 91, 0.12);
+    }
+
+    .panchang-item:last-child { border-bottom: none; }
+
+    /* Shop Section */
+    .section-shop {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .shop-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .shop-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 40px rgba(245, 185, 91, 0.15);
+    }
+
+    .shop-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #0d0a08;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 3rem;
+      border: 1px solid rgba(245, 185, 91, 0.15);
+    }
+
+    .shop-card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem; }
+    .price { font-size: 1.2rem; color: var(--gold); font-weight: 700; margin-bottom: 1rem; }
+
+    /* Blog & Stories */
+    .section-stories {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .story-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .story-card span {
+      color: var(--gold);
+      font-size: 0.85rem;
       font-weight: 600;
     }
 
+    .story-card h3 { font-size: 1.25rem; margin: 0.5rem 0; color: #fff; }
+
+    /* Footer */
     footer {
-      position: relative;
-      z-index: 1;
+      background: #020203;
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
       text-align: center;
-      color: var(--muted);
-      padding: 2rem 1rem 3rem;
-      font-size: 0.92rem;
+      position: relative;
+      z-index: 2;
     }
+
+    footer p { color: var(--muted); font-size: 0.95rem; }
   </style>
 </head>
 <body>
+
   <div class="particles" id="particles" aria-hidden="true"></div>
 
-  <header>
-    <div class="hero-copy">
-      <div class="badge">സ്വാമിയേ ശരണം അയ്യപ്പാ • കീർത്തനം ഓംകാരം</div>
-      <h1>കീർത്തനം</h1>
-      <p>ഭക്തിഗാനങ്ങൾ, ദൈനംദിന നക്ഷത്രഫലം, ആത്മീയ ചിന്തകൾ എന്നിവ 3D ദീപപ്രഭയിൽ കാണാനുള്ള ഡിജിറ്റൽ വേദി.</p>
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">കീർത്തനം</a>
       <div class="nav-links">
-        <a class="primary" href="#directory">സമാഹാരം കാണുക</a>
-        <a href="#featured">വിഭാഗങ്ങൾ</a>
-        <a href="#about">കുറിച്ച്</a>
+        <a href="#" class="active">ഹോം</a>
+        <a href="#panchangam">പഞ്ചാംഗം</a>
+        <a href="#shop">ഷോപ്പ്</a>
+        <a href="#stories">കഥകൾ &amp; കീർത്തനങ്ങൾ</a>
       </div>
     </div>
+  </nav>
 
-    <div class="shrine-wrap">
-      <div class="shrine-frame" id="shrineCard">
-        <!-- Repository-ൽ assets/ayyappan.jpg എന്ന് ചേർത്ത് ചിത്രം കാണിക്കാം -->
-        <img
-          src="assets/ayyappan.jpg"
-          alt="ശ്രീ അയ്യപ്പൻ"
-          onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sabarimala_Ayyappan.jpg/640px-Sabarimala_Ayyappan.jpg';"
-        />
-        <div class="shrine-caption">ശ്രീ ധർമ്മശാസ്താ • കീർത്തനം</div>
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-badge">സ്വാമിയേ ശരണം അയ്യപ്പാ • കീർത്തനം ഓംകാരം</div>
+        <h1>കീർത്തനം</h1>
+        <p>ഭക്തിഗാനങ്ങൾ, ദൈനംദിന നക്ഷത്രഫലം, ആത്മീയ പുസ്തകങ്ങൾ, പ്രിന്റ് ഓൺ ഡിമാൻഡ് ടീഷർട്ടുകൾ എന്നിവയടങ്ങിയ ആത്മീയ ഡിജിറ്റൽ വേദി.</p>
+        <div class="hero-buttons">
+          <a href="#shop" class="btn-gold">ഷോപ്പ് സന്ദർശിക്കുക</a>
+          <a href="#panchangam" class="btn-outline">ഇന്നത്തെ പഞ്ചാംഗം</a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap">
+        <div class="hero-shrine" id="heroShrine">
+          <img
+            src="assets/ayyappan.jpg"
+            alt="ശ്രീ അയ്യപ്പൻ"
+            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sabarimala_Ayyappan.jpg/640px-Sabarimala_Ayyappan.jpg';"
+          />
+        </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <section id="featured" class="grid">
-      <article class="card-3d">
-        <h2>ദൈനംദിന നക്ഷത്രഫലം</h2>
-        <p>ഓരോ ദിവസത്തെയും നക്ഷത്രഫലവും പഞ്ചാംഗ കുറിപ്പുകളും ലളിതമായി വായിക്കാം.</p>
-      </article>
-      <article class="card-3d">
-        <h2>ഭക്തിഗാനങ്ങൾ &amp; കീർത്തനങ്ങൾ</h2>
-        <p>ശരണം വിളികൾ, ഹരിവരാസനം, പ്രഭാത പ്രാർത്ഥനകൾ എന്നിവയുടെ ശേഖരം.</p>
-      </article>
-      <article class="card-3d">
-        <h2>കീർത്തനം ഓംകാരം</h2>
-        <p>യൂട്യൂബ് ചാനലിലെ പുതിയ എപ്പിസോഡുകളും അറിയിപ്പുകളും ഇവിടെ ചേർക്കാം.</p>
-      </article>
-    </section>
-
-    <section id="directory" class="section">
-      <h2>സമാഹാരം</h2>
-      <input id="searchInput" class="search-bar" type="search" placeholder="കീർത്തനം, നക്ഷത്രം അല്ലെങ്കിൽ വിഭാഗം തിരയുക..." />
-      <div id="itemsList">
-        <div class="list-item" data-title="ഹരിവരാസനം അയ്യപ്പൻ">
-          <div>
-            <strong>ഹരിവരാസനം വിശ്വമോഹനം</strong>
-            <div style="color: var(--muted); font-size: 0.92rem;">സന്ധ്യാ പ്രാർത്ഥനയും വരികളും.</div>
-          </div>
-          <span class="tag">അയ്യപ്പഗാനം</span>
-        </div>
-        <div class="list-item" data-title="നക്ഷത്രഫലം പഞ്ചാംഗം">
-          <div>
-            <strong>ദൈനംദിന നക്ഷത്രഫലം</strong>
-            <div style="color: var(--muted); font-size: 0.92rem;">ഇന്നത്തെ രാശി-നക്ഷത്ര സൂചനകൾ.</div>
-          </div>
-          <span class="tag">നക്ഷത്രഫലം</span>
-        </div>
-        <div class="list-item" data-title="ഹരിനാമകീർത്തനം">
-          <div>
-            <strong>ഹരിനാമകീർത്തനം</strong>
-            <div style="color: var(--muted); font-size: 0.92rem;">പ്രഭാത കീർത്തന ശേഖരം.</div>
-          </div>
-          <span class="tag">കീർത്തനം</span>
-        </div>
+  <section id="panchangam" class="section-panchangam">
+    <div class="section-title">
+      <h2>ഇന്നത്തെ പഞ്ചാംഗവും നക്ഷത്രഫലവും</h2>
+    </div>
+    <div class="panchangam-grid">
+      <div class="p-card">
+        <h3>🔔 ഇന്നത്തെ പഞ്ചാംഗം</h3>
+        <div class="panchang-item"><span>തീയതി:</span> <strong id="p-date">ഡിസംബർ 22, 2026</strong></div>
+        <div class="panchang-item"><span>മലയാള മാസം:</span> <strong>ധനു 7</strong></div>
+        <div class="panchang-item"><span>ആഴ്ച:</span> <strong id="p-day">ചൊവ്വ</strong></div>
+        <div class="panchang-item"><span>തിഥി:</span> <strong>തൃതീയ</strong></div>
       </div>
-    </section>
 
-    <section id="about" class="section">
-      <h2>കീർത്തനത്തെക്കുറിച്ച്</h2>
-      <p style="color: var(--muted);">
-        <code>www.keerthanam.in</code>-ൽ ഹോസ്റ്റ് ചെയ്ത കീർത്തനം വെബ്സൈറ്റ്. സ്വന്തം അയ്യപ്പ ചിത്രം repository-ൽ
-        <code>assets/ayyappan.jpg</code> എന്ന പേരിൽ അപ്‌ലോഡ് ചെയ്താൽ നേരിട്ട് അതായിരിക്കും കാണിക്കുക.
-      </p>
-    </section>
-  </main>
+      <div class="p-card">
+        <h3>⭐ നക്ഷത്രഫല സൂചനകൾ</h3>
+        <div class="panchang-item"><span>ഇന്നത്തെ നക്ഷത്രം:</span> <strong>രോഹിണി / മകയിരം</strong></div>
+        <div class="panchang-item"><span>രാശിഫലം:</span> <strong>ഇടവം - കർമ്മപുരോഗതി</strong></div>
+        <div class="panchang-item"><span>അനുകൂല സമയം:</span> <strong>രാവിലെ 09:15 - 10:45</strong></div>
+        <div class="panchang-item"><span>ശുഭ വർണ്ണം:</span> <strong>മഞ്ഞ, കുങ്കുമം</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="section-shop">
+    <div class="section-title">
+      <h2>ആത്മീയ ഉൽപ്പന്നങ്ങൾ &amp; പുസ്തകങ്ങൾ</h2>
+    </div>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <div class="shop-img-placeholder">📖</div>
+        <h3>ആത്മീയ കീർത്തന സമാഹാരം (Digital Book)</h3>
+        <div class="price">₹149</div>
+        <a href="#" class="btn-gold">വാങ്ങുക</a>
+      </div>
+
+      <div class="shop-card">
+        <div class="shop-img-placeholder">👕</div>
+        <h3>ശരണം അയ്യപ്പ ടീഷർട്ട് (Print on Demand)</h3>
+        <div class="price">₹499</div>
+        <a href="#" class="btn-gold">വാങ്ങുക</a>
+      </div>
+
+      <div class="shop-card">
+        <div class="shop-img-placeholder">📚</div>
+        <h3>മണ്ഡലകാല വ്രതാനുഷ്ഠാനങ്ങൾ</h3>
+        <div class="price">₹99</div>
+        <a href="#" class="btn-gold">വാങ്ങുക</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" class="section-stories">
+    <div class="section-title">
+      <h2>കഥകളും കീർത്തനങ്ങളും</h2>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card">
+        <span>അയ്യപ്പ ചരിതം • കഥകൾ</span>
+        <h3>ശ്രീ ധർമ്മശാസ്താവിന്റെ ഉത്ഭവവും പുലിപ്പാൽ കഥയും</h3>
+        <p>പന്തള രാജകുമാരനായി വളർന്ന മണികണ്ഠൻ കാട്ടിൽ നിന്ന് പുലിപ്പാലുമായി മടങ്ങിയെത്തിയ ചരിത്രം...</p>
+      </div>
+
+      <div class="story-card">
+        <span>സ്തോത്രങ്ങൾ • കീർത്തനങ്ങൾ</span>
+        <h3>ഹരിവരാസനം വിശ്വമോഹനം — പൂർണ്ണരൂപം</h3>
+        <p>ശബരിമലയിൽ നടയടയ്ക്കുമ്പോൾ ആലപിക്കുന്ന വിശുദ്ധ കീർത്തനത്തിന്റെ വരികളും അർത്ഥവും...</p>
+      </div>
+
+      <div class="story-card">
+        <span>ആത്മീയ ചിന്തകൾ • വ്രതം</span>
+        <h3>മണ്ഡലകാല വ്രതശുദ്ധി: പാലിക്കേണ്ട കാര്യങ്ങൾ</h3>
+        <p>41 ദിവസത്തെ കഠിന വ്രതാനുഷ്ഠാനങ്ങളുടെ ചിട്ടകളും പ്രാർത്ഥനാ രീതികളും...</p>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    © <span id="year"></span> കീർത്തനം • ഓംകാരം
+    <p>© <span id="year"></span> കീർത്തനം • ഓംകാരം • എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം</p>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Floating diya particles
+    // Floating particles
     const pWrap = document.getElementById("particles");
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 30; i++) {
       const p = document.createElement("span");
       p.className = "particle";
       p.style.left = Math.random() * 100 + "%";
-      p.style.animationDuration = (6 + Math.random() * 8) + "s";
-      p.style.animationDelay = (Math.random() * 6) + "s";
-      const size = 4 + Math.random() * 6;
+      p.style.animationDuration = (7 + Math.random() * 9) + "s";
+      p.style.animationDelay = (Math.random() * 7) + "s";
+      const size = 3 + Math.random() * 6;
       p.style.width = size + "px";
       p.style.height = size + "px";
       pWrap.appendChild(p);
     }
 
-    // Subtle 3D tilt on shrine frame
-    const card = document.getElementById("shrineCard");
-    card.addEventListener("pointermove", (e) => {
+    // 3D Tilt Effect on Hero Shrine
+    const card = document.getElementById("heroShrine");
+    card.addEventListener("mousemove", (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = rotateY(${x * 18}deg) rotateX(${-y * 18}deg);
+      card.style.transform = rotateY(${x * 20}deg) rotateX(${-y * 20}deg);
     });
-    card.addEventListener("pointerleave", () => {
+    card.addEventListener("mouseleave", () => {
       card.style.transform = "rotateY(0deg) rotateX(0deg)";
     });
 
-    // Search filter
-    const input = document.getElementById("searchInput");
-    const items = Array.from(document.querySelectorAll("#itemsList .list-item"));
-    input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      items.forEach((el) => {
-        el.style.display = el.textContent.toLowerCase().includes(q) ? "" : "none";
-      });
-    });
+    // Auto Date update
+    const today = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById("p-date").textContent = today.toLocaleDateString('ml-IN', options);
+    const weekday = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
+    document.getElementById("p-day").textContent = weekday[today.getDay()];
   </script>
 </body>
 </html>
