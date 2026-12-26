@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>കീർത്തനം | Keerthanam - സ്വാമിയേ ശരണം അയ്യപ്പാ</title>
-  <meta name="description" content="കീർത്തനം — ഭക്തിഗാനങ്ങൾ, ജ്യോതിഷം, നക്ഷത്രഫലം, പുരാണ കഥകൾ, ആത്മീയ പുസ്തകങ്ങൾ." />
+  <meta name="description" content="കീർത്തനം — ജ്യോതിഷം, നക്ഷത്രഫലങ്ങൾ, പഞ്ചാംഗം, പുരാണ കഥകൾ, ഡിജിറ്റൽ പ്രോഡക്റ്റുകൾ എന്നിവയടങ്ങിയ ആത്മീയ ഡിജിറ്റൽ വേദി." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,7 +55,6 @@
       100% { transform: translateY(-108vh) scale(1.25); opacity: 0; }
     }
 
-    /* Top Navigation Bar */
     nav {
       position: sticky;
       top: 0;
@@ -123,7 +122,6 @@
       box-shadow: 0 0 16px rgba(245, 185, 91, 0.28);
     }
 
-    /* Full Black Frameless Hero Stage */
     .hero {
       position: relative;
       min-height: calc(100vh - 76px);
@@ -139,9 +137,9 @@
       width: 100%;
       min-height: 680px;
       display: grid;
-      grid-template-columns: minmax(340px, 1.15fr) minmax(360px, 1.3fr) minmax(300px, 0.85fr);
+      grid-template-columns: minmax(340px, 1.02fr) minmax(470px, 1.55fr) minmax(300px, 0.82fr);
       align-items: center;
-      gap: 1.5rem;
+      gap: 0.75rem;
       padding: 0 2rem 0 0;
     }
 
@@ -182,7 +180,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 1.5rem 1rem;
+      padding: 1.5rem 0.5rem;
       opacity: 0;
       transform: translateY(28px);
       animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
@@ -194,22 +192,22 @@
 
     .hero-badge {
       display: inline-block;
-      padding: 0.38rem 1.2rem;
+      padding: 0.45rem 1.45rem;
       border-radius: 999px;
       border: 1px solid rgba(245, 185, 91, 0.35);
       background: rgba(14, 16, 20, 0.85);
       color: var(--gold);
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 1.15rem;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
       box-shadow: 0 0 24px rgba(245, 185, 91, 0.14);
     }
 
     .hero-center h1 {
-      font-size: clamp(3.2rem, 6.2vw, 5.1rem);
+      font-size: clamp(3.9rem, 7.2vw, 6.2rem);
       font-weight: 800;
-      line-height: 1.18;
-      margin-bottom: 1.1rem;
+      line-height: 1.14;
+      margin-bottom: 1.15rem;
       background: linear-gradient(120deg, #fff5dc 15%, #f5b95b 45%, #fff9e6 58%, #e07a1f 85%);
       background-size: 200% auto;
       -webkit-background-clip: text;
@@ -224,10 +222,11 @@
     }
 
     .hero-center p {
-      max-width: 520px;
+      max-width: 640px;
       color: #efe2d2;
-      font-size: 1.08rem;
-      margin-bottom: 2rem;
+      font-size: clamp(1.22rem, 1.75vw, 1.52rem);
+      font-weight: 500;
+      margin-bottom: 2.15rem;
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
     }
 
@@ -243,8 +242,9 @@
       color: #090a0d;
       text-decoration: none;
       font-weight: 700;
-      padding: 0.85rem 1.85rem;
+      padding: 0.92rem 2rem;
       border-radius: 10px;
+      font-size: 1.05rem;
       box-shadow: 0 10px 28px rgba(224, 109, 28, 0.35);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -260,8 +260,9 @@
       color: var(--gold);
       text-decoration: none;
       font-weight: 600;
-      padding: 0.85rem 1.85rem;
+      padding: 0.92rem 2rem;
       border-radius: 10px;
+      font-size: 1.05rem;
       transition: transform 0.25s ease, background 0.25s ease;
     }
 
@@ -270,7 +271,6 @@
       background: rgba(245, 185, 91, 0.14);
     }
 
-    /* Hero Right Panchangam Box */
     .hero-panchangam {
       position: relative;
       z-index: 3;
@@ -308,7 +308,6 @@
     .panchang-item span { color: var(--muted); }
     .panchang-item strong { color: var(--ink); text-align: right; }
 
-    /* Sections */
     .section {
       max-width: 1200px;
       margin: 4.5rem auto;
@@ -328,7 +327,6 @@
       text-shadow: 0 0 20px var(--gold-glow);
     }
 
-    /* Jyothisham Big Interactive Box */
     .jyothisham-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -437,7 +435,6 @@
       margin: 0.65rem 0 1.15rem;
     }
 
-    /* Channel Social Boxes above Footer */
     .social-links-row {
       display: flex;
       flex-wrap: wrap;
@@ -532,7 +529,7 @@
       <div class="nav-links">
         <a href="#hero" class="active">ഹോം</a>
         <a href="#jyothisham">ജ്യോതിഷം</a>
-        <a href="#shop">ഷോപ്പ്</a>
+        <a href="shop.html">ഷോപ്പ്</a>
         <a href="#stories">പുരാണ കഥകൾ</a>
         <a href="#keerthanangal">കീർത്തനങ്ങൾ</a>
       </div>
@@ -551,11 +548,11 @@
       </div>
 
       <div class="hero-center">
-        <div class="hero-badge">സ്വാമിയേ ശരണം അയ്യപ്പാ • കീർത്തനം ഓംകാരം</div>
+        <div class="hero-badge">സ്വാമിയേ ശരണം അയ്യപ്പാ</div>
         <h1>കീർത്തനം</h1>
-        <p>ഭക്തിഗാനങ്ങൾ, ജ്യോതിഷം, നക്ഷത്രഫലം, പുരാണ കഥകൾ, പ്രിന്റ് ഓൺ ഡിമാൻഡ് ടീഷർട്ടുകൾ എന്നിവയടങ്ങിയ ആത്മീയ ഡിജിറ്റൽ വേദി.</p>
+        <p>ജ്യോതിഷം, നക്ഷത്രഫലങ്ങൾ, പഞ്ചാംഗം, പുരാണ കഥകൾ, ഡിജിറ്റൽ പ്രോഡക്റ്റുകൾ എന്നിവയടങ്ങിയ ആത്മീയ ഡിജിറ്റൽ വേദി.</p>
         <div class="hero-buttons">
-          <a href="#shop" class="btn-gold">ഷോപ്പ് സന്ദർശിക്കുക</a>
+          <a href="shop.html" class="btn-gold">ഷോപ്പ് സന്ദർശിക്കുക</a>
           <a href="#jyothisham" class="btn-outline">ഇന്നത്തെ നക്ഷത്രഫലം</a>
         </div>
       </div>
@@ -596,19 +593,19 @@
         <div class="shop-icon">📖</div>
         <h3>ആത്മീയ കീർത്തന സമാഹാരം (Digital Book)</h3>
         <div class="price">₹149</div>
-        <a href="#" class="btn-gold">വാങ്ങുക</a>
+        <a href="shop.html" class="btn-gold">വാങ്ങുക</a>
       </div>
       <div class="card shop-card">
         <div class="shop-icon">👕</div>
         <h3>ശരണം അയ്യപ്പ ടീഷർട്ട് (Print on Demand)</h3>
         <div class="price">₹499</div>
-        <a href="#" class="btn-gold">വാങ്ങുക</a>
+        <a href="shop.html" class="btn-gold">വാങ്ങുക</a>
       </div>
       <div class="card shop-card">
         <div class="shop-icon">📚</div>
         <h3>മണ്ഡലകാല വ്രതാനുഷ്ഠാനങ്ങൾ</h3>
         <div class="price">₹99</div>
-        <a href="#" class="btn-gold">വാങ്ങുക</a>
+        <a href="shop.html" class="btn-gold">വാങ്ങുക</a>
       </div>
     </div>
   </section>
@@ -739,6 +736,7 @@
     const selectEl = document.getElementById("nakshatraSelect");
     const titleEl = document.getElementById("resultTitle");
     const textEl = document.getElementById("resultText");
+    let todayHoroscopeMap = {};
 
     Object.keys(nakshatraPhalam).forEach((name) => {
       const opt = document.createElement("option");
@@ -751,7 +749,7 @@
     function updateNakshatra() {
       const chosen = selectEl.value;
       titleEl.textContent = `${chosen} — ഇന്നത്തെ ഫലം`;
-      textEl.textContent = nakshatraPhalam[chosen];
+      textEl.textContent = todayHoroscopeMap[chosen] || nakshatraPhalam[chosen];
     }
 
     selectEl.addEventListener("change", updateNakshatra);
@@ -790,6 +788,14 @@
         if (entry.malayalamMonth) document.getElementById("p-malayalam").textContent = entry.malayalamMonth;
         if (entry.tithi) document.getElementById("p-tithi").textContent = entry.tithi;
         if (entry.rahukalam) document.getElementById("p-rahu").textContent = entry.rahukalam;
+      })
+      .catch(() => {});
+
+    fetch("data/horoscope.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data) => {
+        todayHoroscopeMap = data[isoKey] || {};
+        updateNakshatra();
       })
       .catch(() => {});
   </script>
