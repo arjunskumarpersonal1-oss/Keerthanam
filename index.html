@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #05070a;
+      --bg: #000000;
       --surface: rgba(14, 17, 22, 0.9);
       --ink: #fffaf2;
       --muted: #d9c8b4;
@@ -24,7 +24,7 @@
 
     body {
       font-family: "Noto Sans Malayalam", system-ui, sans-serif;
-      background: var(--bg);
+      background: #000000;
       color: var(--ink);
       line-height: 1.8;
       overflow-x: hidden;
@@ -60,15 +60,16 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(12, 16, 21, 0.94);
+      background: rgba(0, 0, 0, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 2rem;
     }
 
     .nav-container {
-      max-width: 1360px;
-      margin: 0 auto;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -81,6 +82,7 @@
       flex-direction: column;
       text-decoration: none;
       line-height: 1.05;
+      margin-left: 0.5rem;
     }
 
     .logo {
@@ -121,13 +123,13 @@
       box-shadow: 0 0 16px rgba(245, 185, 91, 0.28);
     }
 
-    /* Frameless 3-Column Hero Stage */
+    /* Full Black Frameless Hero Stage */
     .hero {
       position: relative;
       min-height: calc(100vh - 76px);
       display: flex;
       align-items: center;
-      background: radial-gradient(circle at 30% 45%, rgba(245, 185, 91, 0.14) 0%, #05070a 70%);
+      background: #000000;
       overflow: hidden;
       z-index: 2;
     }
@@ -135,60 +137,42 @@
     .hero-stage {
       position: relative;
       width: 100%;
-      max-width: 1640px;
-      margin: 0 auto;
-      min-height: 720px;
+      min-height: 680px;
       display: grid;
-      grid-template-columns: minmax(380px, 1.48fr) minmax(350px, 1.15fr) minmax(290px, 0.82fr);
+      grid-template-columns: minmax(340px, 1.15fr) minmax(360px, 1.3fr) minmax(300px, 0.85fr);
       align-items: center;
       gap: 1.5rem;
-      padding: 1.5rem 1.25rem 1.5rem 0;
+      padding: 0 2rem 0 0;
     }
 
     .side-art {
       position: relative;
       height: 100%;
-      min-height: 640px;
+      min-height: 620px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: flex-start;
       pointer-events: none;
-      perspective: 1200px;
+      margin-left: 0;
+      padding-left: 0;
     }
 
     .side-art img {
       width: 100%;
-      max-width: 650px;
-      height: 710px;
+      max-width: 520px;
+      height: 660px;
       object-fit: cover;
-      object-position: center 15%;
-      border-radius: 0 28px 28px 0;
-      transition: transform 0.35s ease-out;
-      filter: drop-shadow(0 0 42px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 28px rgba(245, 185, 91, 0.16));
-      animation: ganeshaPopIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+      object-position: left 18%;
+      mix-blend-mode: lighten;
+      transition: transform 0.25s ease-out;
       -webkit-mask-image:
-        linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.96) 72%, rgba(0,0,0,0) 100%),
-        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 94%, rgba(0,0,0,0) 100%);
+        linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0) 100%),
+        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
       -webkit-mask-composite: source-in;
       mask-image:
-        linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.96) 72%, rgba(0,0,0,0) 100%),
-        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 10%, rgba(0,0,0,1) 94%, rgba(0,0,0,0) 100%);
+        linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 58%, rgba(0,0,0,0) 100%),
+        linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 92%, rgba(0,0,0,0) 100%);
       mask-composite: intersect;
-    }
-
-    @keyframes ganeshaPopIn {
-      0% {
-        opacity: 0;
-        transform: translateX(-85px) scale(0.76);
-      }
-      72% {
-        opacity: 1;
-        transform: translateX(10px) scale(1.04);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
     }
 
     .hero-center {
@@ -489,7 +473,7 @@
       text-align: center;
       padding: 2.25rem 1.5rem;
       border-top: 1px solid var(--border);
-      background: #030406;
+      background: #000000;
       color: var(--muted);
       font-weight: 600;
     }
@@ -499,7 +483,7 @@
         grid-template-columns: 1fr;
         min-height: auto;
         gap: 1.5rem;
-        padding: 1.5rem 1.25rem;
+        padding: 1.5rem;
       }
 
       .hero-panchangam {
@@ -508,14 +492,13 @@
       }
 
       .side-art {
-        min-height: 360px;
+        min-height: 260px;
         justify-content: center;
       }
 
       .side-art img {
-        height: 410px;
-        max-width: 480px;
-        border-radius: 24px;
+        height: 300px;
+        max-width: 360px;
       }
 
       .jyothisham-box {
@@ -579,11 +562,11 @@
 
       <aside class="hero-panchangam" aria-label="ഇന്നത്തെ പഞ്ചാംഗം">
         <h2>🔔 ഇന്നത്തെ പഞ്ചാംഗം</h2>
-        <div class="panchang-item"><span>തീയതി</span> <strong id="p-date">2026 ഡിസംബർ 22</strong></div>
-        <div class="panchang-item"><span>മലയാള മാസം</span> <strong>ധനു 7</strong></div>
-        <div class="panchang-item"><span>ആഴ്ച</span> <strong id="p-day">ചൊവ്വ</strong></div>
-        <div class="panchang-item"><span>തിഥി</span> <strong>തൃതീയ</strong></div>
-        <div class="panchang-item"><span>രാഹുകാലം</span> <strong>03:00 PM - 04:30 PM</strong></div>
+        <div class="panchang-item"><span>തീയതി</span> <strong id="p-date">2026 ഡിസംബർ 26</strong></div>
+        <div class="panchang-item"><span>മലയാള മാസം</span> <strong id="p-malayalam">ധനു 11</strong></div>
+        <div class="panchang-item"><span>ആഴ്ച</span> <strong id="p-day">ശനി</strong></div>
+        <div class="panchang-item"><span>തിഥി</span> <strong id="p-tithi">ശുക്ല പക്ഷ സപ്തമി</strong></div>
+        <div class="panchang-item"><span>രാഹുകാലം</span> <strong id="p-rahu">09:00 AM - 10:30 AM</strong></div>
       </aside>
     </div>
   </header>
@@ -776,7 +759,39 @@
 
     const today = new Date();
     const days = ["ഞായർ", "തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി"];
+    const monthsMl = [
+      "ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മെയ്", "ജൂൺ",
+      "ജൂലൈ", "ഓഗസ്റ്റ്", "സെപ്റ്റംബർ", "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"
+    ];
+    const defaultRahuByDay = [
+      "04:30 PM - 06:00 PM",
+      "07:30 AM - 09:00 AM",
+      "03:00 PM - 04:30 PM",
+      "12:00 PM - 01:30 PM",
+      "01:30 PM - 03:00 PM",
+      "10:30 AM - 12:00 PM",
+      "09:00 AM - 10:30 AM"
+    ];
+
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    const isoKey = `${yyyy}-${mm}-${dd}`;
+
+    document.getElementById("p-date").textContent = `${yyyy} ${monthsMl[today.getMonth()]} ${today.getDate()}`;
     document.getElementById("p-day").textContent = days[today.getDay()];
+    document.getElementById("p-rahu").textContent = defaultRahuByDay[today.getDay()];
+
+    fetch("data/panchangam.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((data) => {
+        const entry = data[isoKey];
+        if (!entry) return;
+        if (entry.malayalamMonth) document.getElementById("p-malayalam").textContent = entry.malayalamMonth;
+        if (entry.tithi) document.getElementById("p-tithi").textContent = entry.tithi;
+        if (entry.rahukalam) document.getElementById("p-rahu").textContent = entry.rahukalam;
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
